@@ -1,0 +1,1946 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Artificial Intelligence</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    margin:0;
+    padding:0;
+    background:#f5f5f5;
+}
+
+.main{
+flex:1;
+padding:20px;
+max-width:1100px;
+margin:auto;
+}
+
+/* Navbar */
+.navbar{
+    background:#222;
+    color:white;
+    padding:15px 30px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:sticky;
+    top:0;
+    z-index:1000;
+    
+}
+
+.navbar a{
+    color:white;
+    margin-left:15px;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.navbar a:hover{
+    color:#4facfe;
+}
+
+/* Hero Section */
+
+.hero{
+    background: radial-gradient(circle at top,#00c6ff,#0072ff);
+    color:white;
+    text-align:center;
+    padding:100px 20px;
+    position: relative;
+}
+
+.hero h1{
+    font-size:36px;
+    margin-bottom:20px;
+}
+
+.hero p{
+    font-size:18px;
+    margin-bottom:30px;
+}
+
+.hero button{
+    padding:12px 25px;
+    font-size:16px;
+    border:none;
+    border-radius:5px;
+    background:white;
+    color:#4facfe;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.hero button:hover{
+    background:#e6e6e6;
+}
+
+.hero::before{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    top:0;
+    left:0;
+    background: url("https://www.transparenttextures.com/patterns/cubes.png");
+    opacity:0.15;
+}
+
+/*layout*/
+
+.main-container{
+display:flex;
+}
+
+/* Sidebar */
+
+.sidebar{
+width:250px;
+background:#1f2937;
+color:white;
+min-height:100vh;
+padding:20px;
+position:sticky;
+top:70px;
+}
+
+.sidebar h3{
+margin-bottom:20px;
+ cursor: pointer;
+}
+
+.module-content {
+    display: none;   /* hidden by default */
+}
+
+.sidebar a{
+display:block;
+color:white;
+text-decoration:none;
+padding:10px;
+border-radius:5px;
+margin-bottom:10px;
+}
+
+.sidebar a:hover{
+background:#4facfe;
+}
+
+/* Content */
+
+.content{
+flex:1;
+background:white;
+}
+
+/* Sections */
+.section {
+    background: white;
+    padding: 30px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+    text-align: left;   /* keeps headings centered */
+}
+
+.section h2{
+    font-size:32px;
+    color:#4facfe;
+    margin-bottom:30px;
+}
+
+.section ul {
+    text-align: left;
+    margin-left: 20px;
+    padding-left: 10px;
+}
+
+.section li {
+    margin-bottom: 8px;
+}
+
+header{
+background:linear-gradient(135deg,#4facfe,#00f2fe);
+color:white;
+padding:60px 20px;
+text-align:center;
+width: 100%;
+box-sizing: border-box;
+}
+
+header h1{
+margin:0;
+font-size:40px;
+}
+
+header p{
+margin-top:10px;
+font-size:18px;
+}
+
+/* page container */
+
+.container{
+max-width:1000px;
+margin:auto;
+padding:40px 20px;
+}
+
+/* headings */
+
+h1{
+text-align:center;
+color:#2c3e50;
+}
+
+h2{
+margin-top:40px;
+color:#333;
+}
+
+
+.ai-points {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 10px;
+    width: 70%;
+    margin: 10px auto;
+    box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+}
+
+.ai-points li {
+    margin-bottom: 12px;
+    font-size: 18px;
+    line-height: 1.6;
+    color: #333;
+}
+
+.image-card {      
+    display: flex;                   /* makes items horizontal */
+    justify-content: center;
+    text-align: center;          /* center align */
+    margin: 20px;
+    gap: 20px;                  /* space between images */
+    align-items: center;
+}
+
+.image-card img {
+    width: 300px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0px 4px 10px rgba(0,0,0,0.2);
+}
+
+
+.cv-applications{
+text-align:center;
+padding:20px;
+}
+
+/* Grid layout for cards */
+.card-container{
+display:grid;
+grid-template-columns:repeat(auto-fit, minmax(250px, 1fr));
+gap:40px;            /* space between cards */
+justify-items:center;
+margin-top:30px;
+}
+
+.flip-card{
+width:250px;
+height:260px;
+perspective:1000px;
+}
+
+.flip-card-inner{
+position:relative;
+width:100%;
+height:100%;
+transition:transform 0.6s;
+transform-style:preserve-3d;
+}
+
+/* Flip effect */
+.flip-card:hover .flip-card-inner{
+transform:rotateY(180deg);
+}
+
+.flip-card-front,
+.flip-card-back{
+position:absolute;
+width:100%;
+height:100%;
+backface-visibility:hidden;
+border-radius:12px;
+overflow:hidden;
+box-shadow:0 4px 12px rgba(0,0,0,0.2);
+}
+
+.flip-card-front{
+background:white;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+}
+
+.flip-card-front img{
+width:100%;
+height:170px;
+object-fit:cover;
+}
+
+.flip-card-back{
+background:#2e86de;
+color:white;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:15px;
+transform:rotateY(180deg);
+}
+
+.large-card{
+width:700px;
+height:350px;
+}
+
+/* ===== VISION SECTION (ONLY FOR LEVEL IMAGE) ===== */
+
+
+
+.vision-img {
+    width: 100%;
+    max-width: 700px;
+    display: block;
+    margin: auto;
+}
+
+.ai-types {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin: 30px;
+    flex-wrap: nowrap;
+}
+
+
+
+
+.cv-module{
+padding:60px 10%;
+background:#f6f9fc;
+font-family:Arial, sans-serif;
+}
+
+.section-title{
+text-align:center;
+font-size:36px;
+margin-bottom:50px;
+color:#222;
+}
+
+.cv-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:30px;
+}
+
+.cv-card{
+background:white;
+border-radius:12px;
+box-shadow:0 6px 18px rgba(0,0,0,0.1);
+padding:20px;
+transition:0.3s;
+}
+
+.cv-card:hover{
+transform:translateY(-6px);
+box-shadow:0 12px 25px rgba(0,0,0,0.15);
+}
+
+.card-img{
+width:100%;
+height:180px;
+object-fit:cover;
+border-radius:8px;
+margin-bottom:15px;
+}
+
+.cv-card h3{
+margin-bottom:10px;
+color:#1f3c88;
+}
+
+.cv-card p{
+font-size:15px;
+color:#444;
+line-height:1.6;
+}
+
+.cv-card ul{
+margin-top:10px;
+padding-left:18px;
+}
+
+.cv-card li{
+margin-bottom:6px;
+font-size:14px;
+}
+
+/*image classinfication*/
+
+.mini-info{
+
+padding:10px;
+border-radius:8px;
+margin-top:10px;
+}
+
+.concept-title{
+margin-bottom:20px;
+color:#1f3c88;
+}
+
+.concept-box{
+background:white;
+padding:18px;
+margin-bottom:15px;
+border-left:5px solid #1f3c88;
+border-radius:6px;
+box-shadow:0 3px 10px rgba(0,0,0,0.08);
+}
+
+.concept-box h4{
+margin-bottom:8px;
+color:#222;
+}
+
+.concept-box p{
+font-size:15px;
+margin-bottom:8px;
+}
+
+/*end of image classification*/
+
+/*Types of Images*/
+
+.image-types{
+margin-top:30px;
+}
+
+.section-heading{
+font-size:28px;
+margin-bottom:10px;
+color:#1f3c88;
+}
+
+.section-intro{
+margin-bottom:25px;
+color:#444;
+font-size:16px;
+}
+
+.types-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.type-card{
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 4px 12px rgba(0,0,0,0.08);
+border-top:5px solid #1f3c88;
+transition:0.3s;
+}
+
+.type-card:hover{
+transform:translateY(-5px);
+box-shadow:0 8px 20px rgba(0,0,0,0.15);
+}
+
+.type-card h4{
+margin-bottom:10px;
+color:#222;
+}
+
+.type-card p{
+font-size:15px;
+margin-bottom:10px;
+}
+
+.type-card ul{
+padding-left:18px;
+}
+
+.type-card li{
+margin-bottom:5px;
+font-size:14px;
+}
+
+/*end of Types of images*/
+/* Module - 2 */
+
+.module2{
+padding:60px 5%;
+max-width: 1100px;
+margin: auto;
+font-family:Arial, sans-serif;
+}
+
+.module-title{
+text-align:left;
+font-size:36px;
+margin-bottom:10px;
+color:#1f3c88;
+}
+
+.module-intro{
+text-align:left;   /* changed from center */
+max-width:800px;
+margin-bottom:40px;
+color:#444;
+line-height:1.6;
+}
+
+.module-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:25px;
+}
+
+.topic-card{
+background:white;
+padding:22px;
+border-radius:10px;
+box-shadow:0 4px 12px rgba(0,0,0,0.08);
+border-top:5px solid #1f3c88;
+transition:0.3s;
+text-align:left;   /* ensures card content stays left */
+}
+
+.topic-card:hover{
+transform:translateY(-5px);
+box-shadow:0 10px 22px rgba(0,0,0,0.15);
+}
+
+.topic-card h3{
+margin-bottom:10px;
+color:#222;
+text-align:left;
+}
+
+.topic-card p{
+font-size:15px;
+margin-bottom:10px;
+color:#444;
+text-align:left;
+}
+
+.topic-card ul{
+padding-left:18px;
+}
+
+.topic-card li{
+margin-bottom:6px;
+}
+
+.formula{
+background:#eef3ff;
+padding:10px;
+border-radius:6px;
+font-weight:bold;
+text-align:left; /* optional */
+margin-top:10px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:10px;
+}
+
+table th{
+background:#1f3c88;
+color:white;
+padding:6px;
+text-align:left;
+}
+
+table td{
+border:1px solid #ddd;
+padding:6px;
+text-align:left;
+}
+
+/*module 3*/
+
+.module3{
+padding:70px 8%;
+font-family:Arial, sans-serif;
+background:#f7f9fc;
+}
+
+.module-title{
+font-size:38px;
+margin-bottom:15px;
+color:#1f3c88;
+}
+
+.module-intro{
+max-width:750px;
+color:#444;
+margin-bottom:40px;
+line-height:1.6;
+}
+
+.module-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+gap:28px;
+}
+
+.topic-card{
+background:white;
+padding:25px;
+border-radius:10px;
+box-shadow:0 6px 18px rgba(0,0,0,0.08);
+border-top:5px solid #1f3c88;
+transition:0.3s;
+}
+
+.topic-card:hover{
+transform:translateY(-6px);
+box-shadow:0 12px 26px rgba(0,0,0,0.15);
+}
+
+.topic-card h3{
+margin-bottom:12px;
+color:#222;
+}
+
+.topic-card p{
+color:#444;
+line-height:1.6;
+}
+
+.topic-card ul{
+padding-left:20px;
+margin-top:8px;
+}
+
+.topic-card li{
+margin-bottom:6px;
+}
+
+.diagram img{
+width:100%;
+margin-top:15px;
+border-radius:6px;
+transition:0.3s;
+}
+
+.diagram img:hover{
+transform:scale(1.03);
+}
+
+.example-box{
+background:#eef4ff;
+padding:12px;
+border-left:4px solid #1f3c88;
+margin-top:12px;
+border-radius:5px;
+}
+
+.formula{
+background:#eef4ff;
+padding:12px;
+border-radius:6px;
+text-align:center;
+font-weight:bold;
+margin-top:12px;
+}
+
+/*footer part*/
+
+footer{
+background:#222;
+color:white;
+text-align:center;
+padding:20px;
+}
+
+footer button{
+padding:10px 20px;
+border:none;
+background:#4facfe;
+color:white;
+border-radius:5px;
+cursor:pointer;
+margin-bottom:10px;
+}
+
+footer button:hover{
+background:#2f7de1;
+}
+
+/*video section*/
+
+.video-container{
+    width: 480px;
+    height: 270px;
+    margin: 30px auto;       /* centers the video */
+    position: relative;
+    border-radius: 15px;     /* curved edges */
+    overflow: hidden;         /* keeps iframe inside curved border */
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2); 
+}
+
+.video-container iframe{
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+.tool{                   
+background:white;
+padding:20px;
+margin:20px 0;
+border-radius:8px;
+box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+</style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+    <div><b>AI Platform</b></div>
+    <div>
+        <a href="home.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="about.html">About</a>
+        <a href="login.html">Logout</a>
+    </div>
+</div>
+
+<!-- HERO  -->
+<div class="hero">
+    <h1>Computer Vision (CV)</h1>
+   <p>
+Computer Vision is a field of Artificial Intelligence that enables computers to interpret and understand visual information from images and videos. 
+It allows machines to identify objects, recognize patterns, and analyze scenes in a way similar to human vision. 
+Computer Vision systems use image processing, machine learning, and deep learning techniques to extract meaningful information from visual data.
+</p>
+</div>
+
+<!--Sidebar + Content-->
+<div class="main-container">
+
+<div class="sidebar">
+
+    <!--module - 1-->
+
+<h3 onclick="toggleModule('m1')">▶ Module - 1</h3>
+<div id="m1" class="module-content">
+    <a href="#definition">➤ Definition of CV</a>
+    <a href="#level">➤ Levels of CV</a>
+    <a href="#ir">➤ Image Representation</a>
+    <a href="#challenges">➤ Challenges in CV</a>
+    <a href="#app">➤ Application</a>
+    
+</div>
+
+    <!--module - 2-->
+
+<h3 onclick="toggleModule('m2')">▶ Module - 2</h3>
+<div id="m2" class="module-content">
+    <a href="#intro">➤ Introduction to Digital Images</a>
+    <a href="#if">➤ Image Formation</a>
+    <a href="#ics">➤ Image Coordinate System</a>
+    <a href="#piv">➤ Pixel Intensity Values</a>
+    <a href="#iss">➤ Image Size and Storage</a>
+    <a href="#bd">➤ Bit Depth</a>
+    <a href="#ic">➤ Image Channels</a>
+    <a href="#iff">➤ Image File Formats</a>
+    <a href="#ih">➤ Image Histograms</a>
+</div>
+
+<h3 onclick="toggleModule('m3')">▶ Module - 3</h3>
+<div id="m3" class="module-content">
+    <a href="#ipo">➤ Image Processing Overview</a>
+</div>
+
+<h3 onclick="toggleModule('m4')">▶ Module - 4</h3>
+<div id="m4" class="module-content">
+    <a href="#if">➤ Image Features</a>
+    <a href="#ed">➤ Edge Detection</a>
+    <a href="#cd">➤ Corner Detection</a>
+    <a href="#bd">➤ Blob Detection</a>
+    <a href="#kd">➤ Keypoint Detection</a>
+    <a href="#fd">➤ Feature Descriptiors</a>
+    <a href="#fm">➤ Feature Matching</a>
+</div>
+
+<h3 onclick="toggleModule('m5')">▶ Module - 5</h3>
+<div id="m5" class="module-content">
+    <a href="#intro">➤ Introduction</a>
+    <a href="#arc">➤ Architecture</a>
+    <a href="#cl">➤ Convolution Layer</a>
+    <a href="#af">➤ Activation Function</a>
+    <a href="#pl">➤ Pooling Layer</a>
+    <a href="#fcl">➤ Fully Connected Layer</a>
+    <a href="#apps">➤ Application</a>
+</div>
+
+<h3 onclick="toggleModule('m6')">▶ Module - 6</h3>
+<div id="m6" class="module-content">
+    <a href="#fp">➤ Final Project</a>
+</div>
+
+</div>
+
+<!-- Right side Content -->
+
+<div class="content">
+
+<div class="container">
+<header>
+<h1>Module 1: Introduction to Computer Vision</h1>
+</header>
+<!-- Definition -->
+
+<h2 id="definition">1. Definition and Goals of CV</h2>
+
+<ul class="ai-points">
+<li>Computer Vision is a field of Artificial Intelligence that enables computers to interpret and understand visual information from images and videos. Just like humans use their eyes and brain to recognize objects, machines use algorithms and models to analyze visual data.</li>
+
+<li>Computer Vision systems can identify objects, detect faces, recognize patterns, and understand scenes. These systems are trained using large datasets of images so they can learn how to recognize different objects.</li>
+
+<li>Today, Computer Vision is used in many technologies such as self-driving cars, facial recognition systems, medical imaging, and smart surveillance systems.</li>
+</ul>
+<br>
+<h3>Examples: </h3>
+<div class="image-card">
+<div class="card">
+    <img src="https://machinethink.net/images/bounding-boxes/cat@2x.jpg" alt="AI Robot">
+    <p>Object Recognition</p>
+</div>
+<div class="card">
+    <img src="https://images.unsplash.com/photo-1593508512255-86ab42a8e620" alt="">
+    <p>Augmented Reality</p>
+    
+</div>
+</div>
+
+
+<br><br>
+
+<section>
+
+<h2>Goals of Computer Vision</h2>
+
+<p>
+The main goal of Computer Vision is to allow machines to extract meaningful information 
+from images or videos.
+</p>
+
+<p>Some important goals include:</p>
+
+<ul>
+    <li>Recognizing objects in images</li>
+    <li>Detecting faces or people in a scene</li>
+    <li>Understanding the environment around a machine</li>
+    <li>Tracking moving objects in videos</li>
+    <li>Supporting decision-making systems such as autonomous vehicles</li>
+</ul>
+
+<p>
+These goals help computers perform tasks that normally require human vision.
+</p>
+
+</section>
+<br>
+<hr>
+
+<!--level of vision-->
+
+<section class="vision-levels">
+
+<h2 id="level">2. Levels of Computer Vision</h2>
+
+<section class="vision-section">
+<img src="images/Levels.png" class="vision-img">
+</section>
+
+<!-- TABLE STARTS SEPARATELY -->
+<br>
+<table>
+
+<tr>
+<th>Level of Vision</th>
+<th>Main Focus</th>
+<th>Purpose</th>
+<th>Key Tasks / Techniques</th>
+<th>Key Idea (Summary)</th>
+</tr>
+
+<tr>
+<td>Low-Level Vision</td>
+<td>Pixel-level processing</td>
+<td>Improve image quality and extract basic features</td>
+<td>Noise removal, filtering, contrast enhancement, edge detection (Sobel, Canny), color processing</td>
+<td>"Make the image usable and highlight simple features"</td>
+</tr>
+
+<tr>
+<td>Mid-Level Vision</td>
+<td>Feature & structure analysis</td>
+<td>Organize features into meaningful regions or structures</td>
+<td>Segmentation, feature extraction (SIFT, SURF), texture analysis, object proposals, depth estimation</td>
+<td>"Group pixels into objects or regions"</td>
+</tr>
+
+<tr>
+<td>High-Level Vision</td>
+<td>Semantic understanding</td>
+<td>Identify and interpret objects and scenes</td>
+<td>Image classification, object detection (YOLO, R-CNN), recognition, scene understanding, face recognition</td>
+<td>"Understand what is in the image"</td>
+</tr>
+
+<tr>
+<td>Cognitive / Very High-Level Vision</td>
+<td>Reasoning & decision-making</td>
+<td>Use visual data for intelligent actions</td>
+<td>Image captioning, visual question answering (VQA), autonomous driving, behavior analysis, multimodal AI</td>
+<td>"Use vision to think and act"</td>
+</tr>
+
+</table>
+
+</section>
+<br>
+<hr>
+<br>
+<!-- Image Representation -->
+
+<h2 id="ir">3. Image Representation</h2>
+<section class="vision-section">
+<img src="/images/pixels.png" class="vision-img">
+</section>
+
+<p>Before a computer can analyze an image, the image must be converted into digital data.</p>
+<p>
+Digital images are made of small units called <b>pixels</b>. Each pixel stores color or intensity values.
+</p>
+
+<div class="mini-info">
+
+<h3 class="concept-title">Key Concepts</h3>
+
+<div class="concept-box">
+<h4>Pixels</h4>
+<p>The smallest element of a digital image.</p>
+<ul>
+<li>An image is formed by combining thousands or millions of pixels.</li>
+<li>Pixels are arranged in a grid structure.</li>
+</ul>
+</div>
+
+<div class="concept-box">
+<h4>Resolution</h4>
+<p>Resolution refers to the number of pixels in an image.</p>
+<ul>
+<li>Example: <b>1920 × 1080</b></li>
+<li>1920 pixels horizontally</li>
+<li>1080 pixels vertically</li>
+<li>Higher resolution means more detail and clarity.</li>
+</ul>
+</div>
+
+<div class="concept-box">
+<h4>RGB Color Model</h4>
+<p>Most digital images use the RGB color model.</p>
+<ul>
+<li><b>R</b> – Red</li>
+<li><b>G</b> – Green</li>
+<li><b>B</b> – Blue</li>
+<li>Combining these channels produces millions of colors.</li>
+</ul>
+</div>
+
+</div>
+
+<!-- Types of Images -->                    
+
+<div class="image-types">
+
+<h4 class="section-heading">Types of Images</h4>
+
+<p class="section-intro">
+Computer vision systems process different types of images depending on the task. 
+The most common image formats used in computer vision are shown below.
+</p>
+
+<div class="types-grid">
+
+<div class="type-card">
+<h4>Grayscale Image</h4>
+<p>
+A grayscale image contains only intensity values and no colors.
+Each pixel represents brightness from black to white.
+</p>
+
+<ul>
+<li>Pixel range: 0 – 255</li>
+<li>0 = Black</li>
+<li>255 = White</li>
+<li>Used in medical imaging and edge detection</li>
+</ul>
+</div>
+
+<div class="type-card">
+<h4>Color Image (RGB)</h4>
+<p>
+Color images store information using three color channels: Red, Green, and Blue.
+Each pixel contains three intensity values representing these colors.
+</p>
+
+<ul>
+<li>3 channels (R, G, B)</li>
+<li>Provides richer visual information</li>
+<li>Common in photography and object recognition</li>
+</ul>
+</div>
+
+<div class="type-card">
+<h4>Binary Image</h4>
+<p>
+Binary images contain only two possible pixel values, making them useful for 
+shape detection and document analysis.
+</p>
+
+<ul>
+<li>0 = Black</li>
+<li>1 = White</li>
+<li>Created using thresholding</li>
+<li>Used in OCR and document scanning</li>
+</ul>
+</div>
+
+</div>
+
+</div>
+<br>
+<hr>
+<!-- Challenges -->
+
+
+<h2 id="challenges">4. Challenges in Computer Vision</h2>
+
+<img src="https://images.unsplash.com/photo-1494412651409-8963ce7935a7" class="card-img">
+
+<p>Real-world environments create difficulties for computer vision systems.</p>
+
+<ul>
+<li>Lighting variations</li>
+<li>Occlusion (objects blocking others)</li>
+<li>Complex backgrounds</li>
+<li>Motion blur</li>
+<li>Scale variations</li>
+</ul>
+
+
+<hr>
+
+<!-- Application -->
+
+
+<h2 id="app">5. Applications of Computer Vision</h2>
+<section class="cv-applications">
+
+
+
+<div class="card-container">
+
+<div class="flip-card">
+<div class="flip-card-inner">
+
+<div class="flip-card-front">
+<img src="https://images.unsplash.com/photo-1581594693702-fbdc51b2763b" width="1000">
+<h3>Healthcare</h3>
+</div>
+
+<div class="flip-card-back">
+<p>Doctors use computer vision systems to analyze medical images such as X-rays and MRIs to detect diseases.</p>
+</div>
+
+</div>
+</div>
+
+
+<div class="flip-card">
+<div class="flip-card-inner">
+
+<div class="flip-card-front">
+<img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70" alt="Self Driving Car">
+<h3>Autonomous Vehicles</h3>
+</div>
+
+<div class="flip-card-back">
+<p>Self-driving cars use cameras and vision algorithms to detect roads, pedestrians, traffic lights, and obstacles.</p>
+</div>
+
+</div>
+</div>
+
+
+<div class="flip-card">
+<div class="flip-card-inner">
+
+<div class="flip-card-front">
+<img src="https://images.unsplash.com/photo-1557597774-9d273605dfa9" alt="Security">
+<h3>Security</h3>
+</div>
+
+<div class="flip-card-back">
+<p>Facial recognition systems help identify individuals in security cameras.</p>
+</div>
+
+</div>
+</div>
+
+<div class="flip-card">
+<div class="flip-card-inner">
+
+<div class="flip-card-front">
+<img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f" alt="Gesture Recognition">
+<h3>Gesture Recognition</h3>
+</div>
+
+<div class="flip-card-back">
+<p>
+Computer vision can recognize human gestures using cameras. For example, gaming systems or smart TVs allow users to control applications using hand movements.
+</p>
+</div>
+
+</div>
+</div>
+
+
+<div class="flip-card">
+<div class="flip-card-inner">
+
+<div class="flip-card-front">
+<img src="https://images.unsplash.com/photo-1455390582262-044cdead277a" alt="Handwriting Recognition">
+<h3>Handwriting Recognition</h3>
+</div>
+
+<div class="flip-card-back">
+<p>
+Computer vision systems can read handwritten text from images or scanned documents. For example, postal services use handwriting recognition to automatically read addresses.
+</p>
+</div>
+
+</div>
+</div>
+
+
+<div class="flip-card">
+<div class="flip-card-inner">
+
+<div class="flip-card-front">
+<img src="https://images.unsplash.com/photo-1504215680853-026ed2a45def" alt="Traffic Monitoring">
+<h3>Traffic Monitoring</h3>
+</div>
+
+<div class="flip-card-back">
+<p>
+Computer vision is used in smart traffic systems to monitor vehicles, detect congestion, and identify violations such as speeding or running red lights.
+</p>
+</div>
+
+</div>
+</div>
+
+</div>
+</section>
+
+
+</div>  <!--container end-->
+
+<!--Module - 2-->
+
+<header class="module2-header">
+    <h1>Module 2: Digital Image Fundamentals</h1>
+</header>
+<div class="container">
+
+<section class="module2">
+
+<!-- INTRODUCTION -->
+<div class="topic-block">
+
+<h2 id="intro">1. Introduction to Digital Images</h2>
+
+<p>
+A digital image is a representation of a real-world scene stored in a computer as numerical data.
+Instead of continuous light variations, computers represent images using small units called <b>pixels</b>.
+</p>
+
+<p>
+Pixels are arranged in a two-dimensional grid, and each pixel stores information about brightness or color.
+When millions of these pixels are combined, they form the complete image we see on a screen.
+</p>
+
+<div class="example-box">
+<b>Example:</b>  
+A smartphone photo with resolution <b>1920 × 1080</b> contains more than <b>2 million pixels</b>.
+</div>
+
+<div class="image-card">
+<div class="card">
+    <img src="/images/p1.png" alt="AI Robot">
+    
+</div>
+<div class="card">
+    <img src="/images/p2.png" alt="">
+    
+    
+</div>
+</div>
+
+</div>
+
+
+<!-- IMAGE FORMATION -->
+<div class="topic-block">
+
+<h2 id="if">2. Image Formation</h2>
+
+<p>
+Before an image becomes digital, it must go through two important processes: <b>sampling</b> and <b>quantization</b>.
+These processes convert a continuous real-world image into digital data that a computer can store and analyze.
+</p>
+
+<ul>
+<li><b>Sampling</b> – divides the image into a grid of pixels.</li>
+<li><b>Quantization</b> – assigns brightness values to those pixels.</li>
+</ul>
+
+<div class="insight-box">
+Higher sampling creates more pixels and improves image detail.
+</div>
+
+
+<div class="image-card">
+<div class="card">
+    <img src="/images/p3.png" alt="AI Robot">
+    
+</div>
+<div class="card">
+    <img src="/images/p4.png" alt="">
+    
+    
+</div>
+<div class="card">
+    <img src="/images/p5.png" alt="">
+    
+    
+</div>
+</div>
+
+
+
+
+
+
+</div>
+
+
+<!-- COORDINATE SYSTEM -->
+<div class="topic-block">
+
+<h2 id="ics">3. Image Coordinate System</h2>
+
+<p>
+Each pixel in a digital image has a specific location represented by coordinates <b>(x, y)</b>.
+These coordinates allow algorithms to locate objects and analyze image regions.
+</p>
+
+<ul>
+<li><b>x</b> → horizontal position</li>
+<li><b>y</b> → vertical position</li>
+<li>The top-left corner is usually <b>(0,0)</b></li>
+</ul>
+
+<div class="example-box">
+If a pixel is located at <b>(200,150)</b>, it means the pixel is 200 units across and 150 units down from the origin.
+</div>
+
+</div>
+
+
+<!-- PIXEL INTENSITY -->
+<div class="topic-block">
+
+<h2 id="piv">4. Pixel Intensity Values</h2>
+
+<p>
+Each pixel stores a numerical value representing brightness or color.
+In grayscale images, intensity values range from <b>0 to 255</b>.
+</p>
+
+<ul>
+<li>0 → black</li>
+<li>128 → medium gray</li>
+<li>255 → white</li>
+</ul>
+
+<div class="insight-box">
+These numerical values allow computers to mathematically process images.
+</div>
+
+</div>
+
+
+<!-- IMAGE STORAGE -->
+<div class="topic-block">
+
+<h2 id="iss">5. Image Size and Storage</h2>
+
+<p>
+The amount of memory required to store an image depends on several factors such as resolution, bit depth, and number of channels.
+</p>
+
+<div class="formula-box">
+Image Size = Width × Height × Bit Depth
+</div>
+
+<p>
+Higher resolution images require more storage because they contain more pixels.
+</p>
+
+</div>
+
+
+<!-- BIT DEPTH -->
+<div class="topic-block">
+
+<h2 id="bd">6. Bit Depth</h2>
+
+<p>
+Bit depth determines how many intensity levels can be represented in an image.
+Higher bit depth allows smoother gradients and more accurate visual representation.
+</p>
+
+<table>
+<tr>
+<th>Bit Depth</th>
+<th>Intensity Levels</th>
+</tr>
+
+<tr>
+<td>1 bit</td>
+<td>2 levels</td>
+</tr>
+
+<tr>
+<td>8 bit</td>
+<td>256 levels</td>
+</tr>
+
+<tr>
+<td>16 bit</td>
+<td>65,536 levels</td>
+</tr>
+</table>
+
+</div>
+
+
+<!-- CHANNELS -->
+<div class="topic-block">
+
+<h2 id="ic">7. Image Channels</h2>
+
+<p>
+Images may contain multiple channels representing different components of color information.
+</p>
+
+<ul>
+<li><b>Grayscale image</b> → 1 channel</li>
+<li><b>RGB image</b> → 3 channels</li>
+</ul>
+
+<p>
+Each channel stores intensity values separately and is combined to form the final color image.
+</p>
+
+</div>
+
+
+<!-- FILE FORMATS -->
+<div class="topic-block">
+
+<h2 id="iff">8. Image File Formats</h2>
+
+<p>
+Different file formats store images using different compression techniques and storage methods.
+</p>
+
+<ul>
+<li><b>JPEG</b> – compressed format used for photographs</li>
+<li><b>PNG</b> – lossless format commonly used on websites</li>
+<li><b>BMP</b> – uncompressed format</li>
+<li><b>TIFF</b> – high-quality images used in professional imaging</li>
+</ul>
+
+</div>
+
+
+<!-- HISTOGRAM -->
+<div class="topic-block">
+
+<h2 id="ih">9. Image Histograms</h2>
+
+<p>
+An image histogram is a graphical representation of pixel intensity distribution in an image.
+It helps analyze brightness, contrast, and exposure.
+</p>
+
+<div class="insight-box">
+Histograms are widely used in image enhancement and contrast adjustment.
+</div>
+
+</div>
+
+</section>
+</div>  <!--container-->
+<br><br>
+
+<!--module - 3-->
+
+<!-- ================= MODULE 3 ================= -->
+
+<header class="module2-header">
+    <h1>Module 3: Image Processing Basics</h1>
+</header>
+
+<div class="container">
+
+
+<section class="module3">
+
+
+
+<p class="module-intro">
+<center>
+Image processing techniques are used to enhance, transform, and analyze images 
+before applying computer vision algorithms. These operations improve image quality 
+and help computers detect patterns, edges, and objects more effectively.
+</center>
+</p>
+<br>
+
+<div class="module-grid">
+
+<!-- Overview -->
+<div class="topic-card">
+<h3 id="ipo">1. Image Processing Overview</h3>
+
+<p>
+Image processing refers to techniques used to manipulate digital images 
+using algorithms. It helps improve image quality and extract useful information.
+</p>
+
+<ul>
+<li>Improve image quality</li>
+<li>Reduce noise</li>
+<li>Highlight important features</li>
+<li>Prepare images for computer vision tasks</li>
+</ul>
+
+<div class="example-box">
+Example: Enhancing a blurry medical image so doctors can detect abnormalities.
+</div>
+</div>
+
+<!-- Image Enhancement -->
+<div class="topic-card">
+<h3>2. Image Enhancement</h3>
+
+<p>
+Image enhancement techniques improve the visual appearance of images.
+</p>
+
+<ul>
+<li>Brightness adjustment</li>
+<li>Contrast enhancement</li>
+<li>Histogram equalization</li>
+<li>Image sharpening</li>
+</ul>
+
+</div>
+
+<!-- Filtering -->
+<div class="topic-card">
+<h3>3. Image Filtering</h3>
+
+<p>
+Image filtering modifies pixel values to smooth images or highlight features.
+</p>
+
+<ul>
+<li>Mean filter</li>
+<li>Gaussian filter</li>
+<li>Median filter</li>
+</ul>
+
+
+</div>
+
+<!-- Image Smoothing -->
+<div class="topic-card">
+<h3>4. Image Smoothing</h3>
+
+<p>
+Image smoothing reduces noise and small variations in images.
+</p>
+
+<ul>
+<li>Gaussian smoothing</li>
+<li>Averaging filters</li>
+</ul>
+
+
+</div>
+
+<!-- Edge Detection -->
+<div class="topic-card">
+<h3>5. Edge Detection</h3>
+
+<p>
+Edge detection identifies boundaries of objects in an image.
+</p>
+
+<ul>
+<li>Sobel Operator</li>
+<li>Prewitt Operator</li>
+<li>Canny Edge Detector</li>
+</ul>
+
+</div>
+
+<!-- Thresholding -->
+<div class="topic-card">
+<h3>6. Thresholding</h3>
+
+<p>
+Thresholding converts grayscale images into binary images to separate 
+objects from the background.
+</p>
+
+<div class="formula">
+If Pixel Value > Threshold → White <br>
+Else → Black
+</div>
+
+
+</div>
+
+<!-- Morphological Operations -->
+<div class="topic-card">
+<h3>7. Morphological Operations</h3>
+
+<p>
+Morphological operations modify shapes in binary images.
+</p>
+
+<ul>
+<li>Dilation – expands objects</li>
+<li>Erosion – shrinks objects</li>
+<li>Opening – removes noise</li>
+<li>Closing – fills gaps</li>
+</ul>
+
+
+</div>
+
+<!-- Image Transformation -->
+<div class="topic-card">
+<h3>8. Image Transformations</h3>
+
+<p>
+Image transformations change the position, orientation, or scale of images.
+</p>
+
+<ul>
+<li>Scaling</li>
+<li>Rotation</li>
+<li>Translation</li>
+</ul>
+
+
+</div>
+
+<!-- Applications -->
+<div class="topic-card">
+<h3>9. Applications of Image Processing</h3>
+
+<ul>
+<li>Medical imaging</li>
+<li>Satellite image analysis</li>
+<li>Security surveillance</li>
+<li>Autonomous vehicles</li>
+</ul>
+
+<div class="example-box">
+Example: Self-driving cars process road images to detect lanes and obstacles.
+</div>
+</div>
+
+</div>
+</section>
+
+</div>     <!--container-->
+
+<!--module 4-->
+
+<header class="module2-header">
+    <h1>Module 4: Feature Detection</h1>
+</header>
+<div class="container">
+<section class="module">
+
+<p>
+Feature detection is an important step in computer vision. It involves identifying
+distinct patterns in images such as edges, corners, and blobs. These features help
+computers analyze images and match objects across different scenes.
+</p>
+
+<h2 id="if">1. Image Features</h2>
+
+<p>
+Image features are distinctive patterns in an image that algorithms can detect
+and analyze. Common examples include edges, corners, blobs, and texture patterns.
+</p>
+
+<p><b>Example:</b> The corner of a building or the intersection of two lines.</p>
+
+
+<h2 id="ed">2. Edge Detection</h2>
+
+<p>
+Edge detection identifies boundaries in images where pixel intensity changes
+rapidly. Edges help detect the outline of objects.
+</p>
+
+<ul>
+<li>Sobel Operator</li>
+<li>Prewitt Operator</li>
+<li>Canny Edge Detector</li>
+</ul>
+
+<div class="image-card">
+<div class="card">
+    <img src="/images/p8.png" alt="AI Robot">
+    
+</div>
+</div>
+
+<h2 id="cd">3. Corner Detection</h2>
+
+<p>
+Corners occur where two edges meet. They are useful because they are stable
+and easy to track across images.
+</p>
+
+<ul>
+<li>Harris Corner Detector</li>
+<li>Shi-Tomasi Corner Detector</li>
+</ul>
+
+
+
+
+<h2 id="bd">4. Blob Detection</h2>
+
+<p>
+Blob detection identifies regions that differ in brightness or color from
+surrounding areas.
+</p>
+
+<p>
+<b>Example:</b> Detecting circular objects such as cells in microscope images.
+</p>
+
+
+
+
+<h2 id="kd">5. Keypoint Detection</h2>
+
+<p>
+Keypoints represent important locations in an image that can be used for
+matching images or tracking objects.
+</p>
+
+<p>
+Example: Matching two images of the same landmark.
+</p>
+
+
+<h2 id="fd">6. Feature Descriptors</h2>
+
+<p>
+After detecting features, algorithms generate descriptors that describe
+the appearance around the feature.
+</p>
+
+<ul>
+<li>SIFT</li>
+<li>SURF</li>
+<li>ORB</li>
+</ul>
+
+
+<h2 id="fm">7. Feature Matching</h2>
+
+<p>
+Feature matching finds corresponding features between two images. This
+technique is widely used in panorama stitching and object tracking.
+</p>
+
+<div class="image-card">
+<div class="card">
+    <img src="/images/p9.png" alt="AI Robot">
+    
+</div>
+
+</section>
+
+</div>
+
+
+<header class="module2-header">
+    <h1>Module 5: Convolutional Neural Networks (CNN) </h1>
+</header>
+
+<div class="container">
+
+<section class="module">
+
+
+
+<p>
+Convolutional Neural Networks are deep learning models designed specifically
+for processing images. CNNs automatically learn features such as edges,
+textures, shapes, and objects.
+</p>
+
+
+<h2 id="intro">1. Introduction to CNN</h2>
+
+<p>
+Traditional computer vision relied on manually designed features. CNNs
+automatically learn these features from training data.
+</p>
+
+<p>
+Example: Identifying whether an image contains a cat, dog, or car.
+</p>
+
+
+<h2 id="arc">2. CNN Architecture</h2>
+
+<p>
+A CNN contains multiple layers that process the image step by step.
+</p>
+
+<ul>
+<li>Input Layer</li>
+<li>Convolution Layer</li>
+<li>Activation Layer</li>
+<li>Pooling Layer</li>
+<li>Fully Connected Layer</li>
+<li>Output Layer</li>
+</ul>
+
+<div class="image-card">
+<div class="card">
+    <img src="/images/p10.png" alt="AI Robot">
+    
+</div>
+</div>
+
+
+<h2 id="cl">3. Convolution Layer</h2>
+
+<p>
+The convolution layer applies filters (kernels) to the image. These filters
+detect patterns such as edges and textures.
+</p>
+
+<div class="image-card">
+<div class="card">
+    <img src="/images/p11.png" alt="AI Robot">
+    
+</div>
+</div>
+
+
+<h2 id="af">4. Activation Function</h2>
+
+<p>
+Activation functions introduce non-linearity into neural networks,
+allowing them to learn complex patterns.
+</p>
+
+<p><b>ReLU Function:</b></p>
+
+<p>f(x) = max(0, x)</p>
+
+
+<h2 id="pl">5. Pooling Layer</h2>
+
+<p>
+Pooling reduces the spatial size of feature maps while preserving
+important information.
+</p>
+
+<ul>
+<li>Max Pooling</li>
+<li>Average Pooling</li>
+</ul>
+
+<div class="image-card">
+<div class="card">
+    <img src="/images/p12.png" alt="AI Robot">
+    
+</div>
+</div>
+
+
+<h2 id="fcl">6. Fully Connected Layer</h2>
+
+<p>
+The fully connected layer performs final classification based on
+features extracted by convolutional layers.
+</p>
+
+<p>
+Example Output: Cat / Dog / Car / Person
+</p>
+
+
+<h2 id="apps">7. Applications of CNN</h2>
+
+<ul>
+<li>Face recognition</li>
+<li>Medical image analysis</li>
+<li>Autonomous vehicles</li>
+<li>Satellite image analysis</li>
+</ul>
+
+</section>
+<br>
+
+
+<header class="module2-header">
+    <h1>Module 6: Final Projects </h1>
+</header>
+
+
+<section class="section" id="fp">
+
+
+<!--project-->
+
+<div class="project-box">
+<h2>Final Project: CV Applications</h2>
+
+<p>
+As part of this project, several Computer Vision applications were developed to demonstrate how CV can be used in real-world scenarios. These tools showcase practical implementations of CV concepts such as problem solving, voice interaction, and intelligent assistants.
+</p>
+
+<h3>Projects:- </h3>
+
+<section class="ai-tools">
+
+
+<div class="tool">
+<h3>Air Space</h3>
+<p>
+The Air Draw project is a computer vision application that allows users to draw in the air using hand gestures without touching any physical device. It uses a webcam to capture hand movements and the MediaPipe library to detect and track hand landmarks in real time. By moving the index finger, users can draw on a virtual canvas, change colors, erase drawings, or clear the screen. The system also integrates Optical Character Recognition (OCR) using Tesseract to detect and recognize letters written in the air. This project demonstrates how computer vision, hand gesture recognition, and machine learning can be combined to create an interactive and touchless drawing interface.
+</p>
+<a href="" target="_blank">Try Air Space</a>
+</div>
+
+
+
+</section>
+
+
+</div>
+
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ </div> <!--content-->
+</div>     <!--main container -->
+</div>
+
+
+
+<footer class="footer">
+<button onclick="window.location.href='products.html'">Back to Product</button>
+<p>AI Learning Platform © 2026 </p>
+</footer>
+
+<script>
+function toggleModule(id) {
+    let module = document.getElementById(id);
+
+    if (module.style.display === "block") {
+        module.style.display = "none";
+    } else {
+        module.style.display = "block";
+    }
+}
+</script>
+
+</body>
+</html> 
+
+
