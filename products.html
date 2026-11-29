@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AI Platform Products</title>
+<style>
+body{
+    font-family: Arial, sans-serif;
+    margin:0;
+    padding:0;
+    background:#f5f5f5;
+}
+
+.main{
+flex:1;
+padding:20px;
+max-width:1100px;
+margin:auto;
+}
+
+
+/* Navbar */
+.navbar{
+    background:#222;
+    color:white;
+    padding:15px 30px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.navbar a{
+    color:white;
+    margin-left:15px;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.navbar a:hover{
+    color:#4facfe;
+}
+
+/* Hero Section */
+.hero{
+    background:linear-gradient(135deg,#4facfe,#00f2fe);
+    color:white;
+    text-align:center;
+    padding:100px 20px;
+}
+
+.hero h1{
+    font-size:40px;
+    margin-bottom:20px;
+}
+
+.hero p{
+    font-size:18px;
+    margin-bottom:30px;
+}
+
+.hero button{
+    padding:15px 30px;
+    font-size:16px;
+    border:none;
+    border-radius:5px;
+    background:white;
+    color:#4facfe;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.hero button:hover{
+    background:#e6e6e6;
+}
+
+/* Product Cards */
+.section{
+    padding:60px 20px;
+    text-align:center;
+}
+
+.section h2{
+    font-size:32px;
+    color:#4facfe;
+    margin-bottom:30px;
+}
+
+.cards{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    
+}
+
+.card{
+    background:white;
+    width:250px;
+    margin:20px;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    text-align:center;
+    cursor:pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+    text-decoration:none;
+    color:black;
+}
+
+.card img{
+    width:80px;
+    margin-bottom:15px;
+}
+
+.card h3{
+    margin-bottom:10px;
+    color:#222;
+}
+
+.card p{
+    font-size:14px;
+    color:#555;
+}
+
+.card:hover{
+    transform: scale(-8px);
+    box-shadow:0 10px 20px rgba(0,0,0,0.2);
+}
+
+/* content down the explore ai domain */
+
+.highlight-box{
+background:linear-gradient(135deg,#eef2ff,#e0f2fe);
+border-left:6px solid #4f46e5;
+padding:18px;
+margin-top:20px;
+border-radius:8px;
+font-size:16px;
+line-height:1.6;
+box-shadow:0 4px 10px rgba(0,0,0,0.05);
+
+max-width:850px;
+margin-left:auto;
+margin-right:auto;
+text-align:left;
+}
+
+/* explore button */
+
+.learn-btn{
+margin-top:10px;
+padding:8px 15px;
+border:none;
+background:#4facfe;
+color:white;
+border-radius:5px;
+cursor:pointer;
+}
+
+.learn-btn:hover{
+background:#2f8de0;
+}
+
+/* Search bar */
+
+.search-box{
+position:relative;
+display:inline-block;
+margin:30px 0;
+}
+
+.search-box input{
+width:320px;
+padding:12px 40px 12px 15px;
+font-size:16px;
+border-radius:25px;
+border:1px solid #ccc;
+outline:none;
+}
+
+.search-box input:focus{
+border-color:#4facfe;
+box-shadow:0 0 5px rgba(79,172,254,0.5);
+}
+
+.search-icon{
+position:absolute;
+right:15px;
+top:50%;
+transform:translateY(-50%);
+font-size:18px;
+color:#555;
+}
+
+/* To make the arrows align nicely */
+
+.highlight-box p{
+margin:8px 0;
+}
+
+.highlight-box ul{
+margin-top:10px;
+padding-left:20px;
+}
+
+.highlight-box li{
+margin:8px 0;
+}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+    <div><b>AI Platform</b></div>
+    <div>
+        <a href="home.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="about.html">About</a>
+        <a href="login.html">Logout</a>
+    </div>
+</div>
+
+<!-- Hero Section -->
+<div class="hero">
+    <h1>AI Products</h1>
+    <p>Explore the applications and products built using different AI domains.<br> Click on any AI domain to explore real-world applications and products built using that technology.</p>
+    
+</div>
+
+<!-- Products Section -->
+
+<div class="section">
+<h2>Explore AI Domains</h2>
+
+<div class="highlight-box">
+Artificial Intelligence consists of several specialized domains such as
+Machine Learning, Computer Vision, and Natural Language Processing.
+Each domain focuses on solving different real-world problems. These domains help machines understand language,
+recognize images, make predictions, and generate new content.
+Explore the major AI domains below.
+</div>
+
+<!-- Search bar -->
+
+<div class="search-box">
+<input type="text" id="searchInput" placeholder="Search AI Domain..." onkeyup="searchDomains()">
+<span class="search-icon">🔍</span>
+</div>
+
+<!--Card Section-->
+
+<div class="cards">
+
+
+    <a href="AI.html" class="card">
+        <img src="https://cdn-icons-png.flaticon.com/512/4712/4712100.png"/>
+        <h3>Artificial Intelligence</h3>
+        <p>All AI-based products and solutions in one place.</p>
+        <button class="learn-btn">Explore</button>
+    </a>
+
+    <a href="ML.html" class="card">
+        <img src="https://img.icons8.com/ios-filled/100/000000/machine-learning.png"/>
+        <h3>Machine Learning</h3>
+        <p>Applications built using Machine Learning techniques.</p>
+        <button class="learn-btn">Explore</button>
+    </a>
+
+    <a href="CV.html" class="card">
+        <img src="https://img.icons8.com/fluency/96/visible.png"/>
+        <h3>Computer Vision</h3>
+        <p>Applications built on image and video recognition techniques.</p>
+        <button class="learn-btn">Explore</button>
+    </a>
+
+    <a href="NLP.html" class="card">
+        <img src="https://cdn-icons-png.flaticon.com/512/4712/4712035.png">
+        <h3>Natural Language Processing</h3>
+        <p>Products leveraging NLP for text understanding and generation.</p>
+        <button class="learn-btn">Explore</button>
+    </a>
+
+    <a href="deep-learning.html" class="card">
+        <img src="https://img.icons8.com/ios-filled/100/000000/artificial-intelligence.png"/>
+        <h3>Deep Learning</h3>
+        <p>A subset of AI that uses neural networks with many layers to learn patterns from large amounts of data. It is widely used in image recognition, speech recognition, natural language processing, and autonomous systems.</p>
+        <button class="learn-btn">Explore</button>
+    </a>
+
+    <a href="GENAI.html" class="card">
+        <img src="https://img.icons8.com/fluency/96/chatgpt.png"/>
+        <h3>Generative AI</h3>
+        <p>Products generating text, images, music, and more using AI.</p>
+        <button class="learn-btn">Explore</button>
+    </a>
+
+    <a href="robotics.html" class="card">
+        <img src="https://img.icons8.com/fluency/96/robot.png"/>
+        <h3>Robotics</h3>
+        <p>AI powered robots capable of performing tasks autonomously.</p>
+        <button class="learn-btn">Explore</button>
+    </a>
+
+
+    <a href="rl.html" class="card">
+        <img src="https://img.icons8.com/fluency/96/artificial-intelligence.png"/>
+        <h3>Reinforcement Learning</h3>
+        <p>AI systems that learn optimal decisions through rewards and interactions with the environment.</p>
+        <button class="learn-btn">Explore</button>
+    </a>
+</div>
+</div>
+
+<!-- WHY AI DOMAINS MATTER SECTION-->
+
+<div class="section">
+<h2>Why AI Domains Matter</h2>
+
+<div class="highlight-box">
+<p>➤ Each AI domain focuses on solving a specific type of real-world problem.</p>
+
+<ul>
+<li><b>Machine Learning:</b> Helps systems learn patterns from data and make predictions.</li>
+
+<li><b>Deep Learning:</b> Uses neural networks with many layers to learn complex patterns.</li>
+
+<li><b>Computer Vision:</b> Enables machines to understand images and videos.</li>
+
+<li><b>Natural Language Processing:</b> Allows computers to understand human language.</li>
+
+<li><b>Generative AI:</b> Creates new content such as text and images.</li>
+
+<li><b>Reinforcement Learning:</b> Learns optimal decisions using rewards and penalties.</li>
+</ul>
+
+<p>➤ By combining these domains, modern AI systems can power applications like self-driving cars, intelligent assistants, smart healthcare systems, and advanced automation.</p>
+</div>
+</div>
+
+<!--FOOTER SECTION -->
+
+<footer style="background:#222;color:white;text-align:center;padding:25px;margin-top:40px;">
+
+<p>© 2026 AI Platform. All Rights Reserved.</p>
+
+<p>
+<a href="home.html" style="color:#4facfe;margin:0 10px;">Home</a>
+<a href="products.html" style="color:#4facfe;margin:0 10px;">Products</a>
+<a href="about.html" style="color:#4facfe;margin:0 10px;">About</a>
+</p>
+
+</footer>
+
+<!--JS for search bar -->
+
+<script>
+function searchDomains() {
+let input = document.getElementById("searchInput").value.toLowerCase();
+let cards = document.getElementsByClassName("card");
+
+for (let i = 0; i < cards.length; i++) {
+let title = cards[i].getElementsByTagName("h3")[0].innerText.toLowerCase();
+
+if (title.includes(input)) {
+cards[i].style.display = "block";
+} else {
+cards[i].style.display = "none";
+}
+}
+}
+</script>
+</body>
+</html>
