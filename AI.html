@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Artificial Intelligence</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    margin:0;
+    padding:0;
+    background:#f5f5f5;
+}
+
+.main{
+flex:1;
+padding:20px;
+max-width:1100px;
+margin:auto;
+}
+
+/* Navbar */
+.navbar{
+    background:#222;
+    color:white;
+    padding:15px 30px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:sticky;
+    top:0;
+    z-index:1000;
+    
+}
+
+.navbar a{
+    color:white;
+    margin-left:15px;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.navbar a:hover{
+    color:#4facfe;
+}
+
+/* Hero Section */
+
+.hero{
+    background: radial-gradient(circle at top,#00c6ff,#0072ff);
+    color:white;
+    text-align:center;
+    padding:100px 20px;
+    position: relative;
+}
+
+.hero h1{
+    font-size:36px;
+    margin-bottom:20px;
+}
+
+.hero p{
+    font-size:18px;
+    margin-bottom:30px;
+}
+
+.hero button{
+    padding:12px 25px;
+    font-size:16px;
+    border:none;
+    border-radius:5px;
+    background:white;
+    color:#4facfe;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.hero button:hover{
+    background:#e6e6e6;
+}
+
+.hero::before{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    top:0;
+    left:0;
+    background: url("https://www.transparenttextures.com/patterns/cubes.png");
+    opacity:0.15;
+}
+
+/*layout*/
+
+.main-container{
+display:flex;
+}
+
+/* Sidebar */
+
+.sidebar{
+width:250px;
+background:#1f2937;
+color:white;
+min-height:100vh;
+padding:20px;
+position:sticky;
+top:70px;
+}
+
+.sidebar h3{
+margin-bottom:20px;
+ cursor: pointer;
+}
+
+.module-content {
+    display: none;   /* hidden by default */
+}
+
+.sidebar a{
+display:block;
+color:white;
+text-decoration:none;
+padding:10px;
+border-radius:5px;
+margin-bottom:10px;
+}
+
+.sidebar a:hover{
+background:#4facfe;
+}
+
+/* Content */
+
+.content{
+flex:1;
+background:white;
+}
+
+/* Sections */
+.section {
+    background: white;
+    padding: 30px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+    text-align: left;   /* keeps headings centered */
+}
+
+.section h2{
+    font-size:32px;
+    color:#4facfe;
+    margin-bottom:30px;
+}
+
+.section ul {
+    text-align: left;
+    margin-left: 20px;
+    padding-left: 10px;
+}
+
+.section li {
+    margin-bottom: 8px;
+}
+
+header{
+background:linear-gradient(135deg,#4facfe,#00f2fe);
+color:white;
+padding:60px 20px;
+text-align:center;
+width: 100%;
+box-sizing: border-box;
+}
+
+header h1{
+margin:0;
+font-size:40px;
+}
+
+header p{
+margin-top:10px;
+font-size:18px;
+}
+
+/* page container */
+
+.container{
+max-width:1000px;
+margin:auto;
+padding:40px 20px;
+}
+
+/* headings */
+
+h1{
+text-align:center;
+color:#2c3e50;
+}
+
+h2{
+margin-top:40px;
+color:#333;
+}
+
+
+/* tables */
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:15px;
+}
+
+table th, table td{
+border:1px solid #ccc;
+padding:10px;
+text-align:left;
+}
+
+table th{
+background:#eef2ff;
+}
+
+tr:nth-child(even){
+    background:#f2f2f2;
+}
+
+/* diagram */
+
+.diagram{
+background:#eef2ff;
+padding:20px;
+margin-top:20px;
+border-left:5px solid #4f46e5;
+font-family:monospace;
+}
+
+.ai-points {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 10px;
+    width: 70%;
+    margin: 20px auto;
+    box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+}
+
+.ai-points li {
+    margin-bottom: 12px;
+    font-size: 18px;
+    line-height: 1.6;
+    color: #333;
+}
+
+.image-card {      
+    display: flex;                   /* makes items horizontal */
+    justify-content: center;
+    text-align: center;          /* center align */
+    margin: 20px;
+    gap: 20px;                  /* space between images */
+    align-items: center;
+}
+
+.image-card img {
+    width: 300px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0px 4px 10px rgba(0,0,0,0.2);
+}
+
+.ai-types {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin: 30px;
+    flex-wrap: nowrap;
+}
+
+/* Narrow AI | General AI | Super AI images */
+
+.card {
+    text-align: center;
+}
+
+.card img {
+    width: 300px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0px 5px 15px rgba(0,0,0,0.3);
+}
+
+.card p {
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+.ai-real {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* Module - 2 */
+
+ul {
+    line-height: 1.6;
+}
+
+.diagram {
+    text-align: center;
+    font-weight: bold;
+    margin: 20px 0;
+}
+
+/* Cards */
+.cards {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.cardi {
+    background: #fff;
+    padding: 15px;
+    width: 250px;
+    border-radius: 10px;
+    box-shadow: 0px 5px 15px rgba(0,0,0,0.2);
+    transition: transform 0.3s;
+}
+
+.cardi:hover {
+    transform: scale(1.05);
+}
+
+.cardi h3 {
+    margin-bottom: 10px;
+    
+}
+
+.cardi img {
+    width: 80px;
+    margin-bottom: 10px;
+}
+
+
+
+/* ===== FIX FOR MODULE 2 ONLY ===== */
+
+.module2-header {
+    background: linear-gradient(135deg,#4facfe,#00f2fe);
+    color: white;
+    padding: 40px 20px;   /* same tall look as module 3 */
+    text-align: center;
+    margin-top: 40px;
+}
+
+.module2-header h1 {
+    font-size: 36px;
+    margin: 0;
+}
+
+/* spacing after module 2 */
+.module2-header + .container {
+    margin-bottom: 60px;
+}
+
+/*module 3*/
+
+.heuristic{
+    background:#f4f7fb;
+    padding:40px;
+    margin-top:30px;
+    border-radius:10px;
+}
+
+.heuristic ul{
+    padding-left:20px;
+}
+
+.heuristic li{
+    margin:6px 0;
+}
+
+
+/*footer part*/
+
+footer{
+background:#222;
+color:white;
+text-align:center;
+padding:20px;
+}
+
+footer button{
+padding:10px 20px;
+border:none;
+background:#4facfe;
+color:white;
+border-radius:5px;
+cursor:pointer;
+margin-bottom:10px;
+}
+
+footer button:hover{
+background:#2f7de1;
+}
+
+/*video section*/
+
+.video-container{
+    width: 480px;
+    height: 270px;
+    margin: 30px auto;       /* centers the video */
+    position: relative;
+    border-radius: 15px;     /* curved edges */
+    overflow: hidden;         /* keeps iframe inside curved border */
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2); 
+}
+
+.video-container iframe{
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+.tool{
+background:white;
+padding:20px;
+margin:20px 0;
+border-radius:8px;
+box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+</style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+    <div><b>AI Platform</b></div>
+    <div>
+        <a href="home.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="about.html">About</a>
+        <a href="login.html">Logout</a>
+    </div>
+</div>
+
+<!-- HERO  -->
+<div class="hero">
+    <h1>Artificial Intelligence (AI)</h1>
+    <p>
+        AI is the simulation of human intelligence in machines. 
+        It enables computers to think, learn, and perform tasks 
+        that normally require human intelligence.
+    </p>
+</div>
+
+<!--Sidebar + Content-->
+<div class="main-container">
+
+<div class="sidebar">
+
+    <!--module - 1-->
+
+<h3 onclick="toggleModule('m1')">▶ Module - 1</h3>
+<div id="m1" class="module-content">
+    <a href="#definition">➤ Definition of AI</a>
+    <a href="#history">➤ History of AI</a>
+    <a href="#types">➤ Types of AI</a>
+    <a href="#comparison">➤ AI vs ML vs DL</a>
+    <a href="#applications">➤ Applications</a>
+</div>
+
+    <!--module - 2-->
+
+<h3 onclick="toggleModule('m2')">▶ Module - 2</h3>
+<div id="m2" class="module-content">
+    <a href="#agent">➤ Intelligent Agent</a>
+    <a href="#env">➤ Agents & Environment</a>
+    <a href="#rational">➤ Rational Agent</a>
+    <a href="#nature">➤ Nature of Environment</a>
+    <a href="#structure">➤ Structure</a>
+    <a href="#type">➤ Types of Agents</a>
+</div>
+
+<h3 onclick="toggleModule('m3')">▶ Module - 3</h3>
+<div id="m3" class="module-content">
+    <a href="#solving">➤ Problem Solving</a>
+    <a href="#formulation">➤ Problem Formulation</a>
+    <a href="#state">➤ State Space</a>
+    <a href="#search">➤ Search Strategies</a>
+    <a href="#bd">➤ BFS vs DFS</a>
+    <a href="#hs">➤ Heuristic Search</a>
+</div>
+
+<h3 onclick="toggleModule('m4')">▶ Module - 4</h3>
+<div id="m4" class="module-content">
+    <a href="#ethic">➤ AI ethics</a>
+    <a href="#video">➤ Summary</a>
+</div>
+
+<h3 onclick="toggleModule('m5')">▶ Module - 5</h3>
+<div id="m5" class="module-content">
+    <a href="#app">➤ AI Application</a>
+    <a href="#formulation">➤ Problem Formulation</a>
+</div>
+</div>
+
+<!-- Right side Content -->
+
+<div class="content">
+
+<div class="container">
+<header>
+<h1>Module 1: Introduction to Artificial Intelligence</h1>
+</header>
+<!-- Definition -->
+
+<h2 id="definition">1. Definition and Goals of AI</h2>
+
+<ul class="ai-points">
+    <li>Artificial Intelligence (AI) is a branch of computer science that focuses on building machines capable of performing tasks that normally require human intelligence.</li>
+
+    <li>These tasks include learning from data, recognizing patterns, understanding language, and making decisions.</li>
+
+    <li>It allows systems to make decisions automatically based on data rather than fixed instructions.</li>
+
+    <li>AI systems improve over time by learning patterns from experience (data).</li>
+</ul>
+
+<div class="image-card">
+    <img src="https://tse2.mm.bing.net/th/id/OIP.GdU4Y3_zcL82eRV8QvMVlwHaEK?pid=Api&P=0&h=180" alt="AI Robot">
+    <img src="https://t4.ftcdn.net/jpg/02/16/54/17/360_F_216541782_lTcAb6DFWLEqim1HMeDUw94I0Ro1xMqY.jpg" alt="">
+    
+</div>
+<p style="text-align: center;">Artificial Intelligence Robot</p>
+
+<br><br>
+
+<h3>Goals of AI</h3>
+
+<table>
+<tr>
+<th>Goal</th>
+<th>Explanation</th>
+<th>Example</th>
+</tr>
+
+<tr>
+<td>Automation</td>
+<td>Perform tasks automatically</td>
+<td>Industrial robots</td>
+</tr>
+
+<tr>
+<td>Learning</td>
+<td>Improve performance using data</td>
+<td>Recommendation systems</td>
+</tr>
+
+<tr>
+<td>Reasoning</td>
+<td>Solve logical problems</td>
+<td>Chess playing AI</td>
+</tr>
+
+<tr>
+<td>Perception</td>
+<td>Understand images and sounds</td>
+<td>Face recognition</td>
+</tr>
+
+<tr>
+<td>Decision Making</td>
+<td>Choose best actions</td>
+<td>Self-driving cars</td>
+</tr>
+
+</table>
+
+
+<!-- History -->
+
+<h2 id="history">2. History and Evolution of Artificial Intelligence</h2>
+
+<br>
+
+<table>
+
+<tr>
+<th>Year</th>
+<th>Event</th>
+<th>Description</th>
+</tr>
+
+<tr>
+    <td>1950</td>
+    <td>Turing Test proposed by Alan Turing</td>
+    <td>A test to determine whether a machine can exhibit intelligent behavior similar to a human.</td>
+</tr>
+
+<tr>
+    <td>1956</td>
+    <td>Dartmouth Conference introduced AI as a research field</td>
+    <td>This conference officially marked the birth of AI as a field where scientists aimed to create machines that can simulate human intelligence.</td>
+</tr>
+
+<tr>
+    <td>1997</td>
+    <td>IBM Deep Blue defeated world chess champion</td>
+    <td>The supercomputer Deep Blue defeated Garry Kasparov, proving that machines can outperform humans in complex strategic games.</td>
+</tr>
+
+<tr>
+    <td>2012</td>
+    <td>Deep learning breakthrough in image recognition</td>
+    <td>Neural networks achieved major success in image classification tasks, significantly improving accuracy and boosting AI research.</td>
+</tr>
+
+<tr>
+    <td>2020+</td>
+    <td>Rise of Generative AI and large language models</td>
+    <td>Advanced AI models like ChatGPT and other LLMs can generate text, images, and code, transforming industries worldwide.</td>
+</tr>
+
+</table>
+
+
+
+
+
+
+
+
+
+
+<!-- Types of AI -->
+
+<h2 id="types">3. Types of Artificial Intelligence</h2>
+
+<div class="ai-types">
+
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995" alt="Narrow AI">
+        <p>Narrow AI</p>
+    </div>
+
+    <div class="card">
+        <img src="https://images.pexels.com/photos/5181148/pexels-photo-5181148.jpeg" alt="General AI">
+        <p>General AI</p>
+    </div>
+
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485" alt="Super AI">
+        <p>Super AI</p>
+    </div>
+
+</div>
+
+
+<table>
+
+<tr>
+<th>Type</th>
+<th>Description</th>
+<th>Example</th>
+</tr>
+
+<tr>
+<td>Narrow AI (ANI)</td>
+<td>Designed to perform a specific task. It cannot operate beyond its programmed function. </td>
+<td>Voice assistants,recommendation system, and image recognition</td>
+</tr>
+
+<tr>
+<td>General AI (AGI)</td>
+<td>Machines that can understand, learn, and perform any intellectual task that a human can do. This type of AI is still under research and has not been fully developed.</td>
+<td>Still theoretical</td>
+</tr>
+
+<tr>
+<td>Super AI (ASI)</td>
+<td>Super AI is a theoretical concept where machines become more intelligent than humans. 
+It would be capable of reasoning, problem solving, creativity, and decision making beyond human ability.</td>
+<td>Future concept</td>
+</tr>
+
+</table>
+
+
+<!-- AI vs ML vs DL -->
+
+<h2 id="comparison">4. Difference Between AI, Machine Learning and Deep Learning</h2>
+<br>
+<table border="1">
+    <tr>
+        <th>Feature</th>
+        <th>AI</th>
+        <th>ML</th>
+        <th>DL</th>
+    </tr>
+
+    <tr>
+        <td>Definition</td>
+        <td>Broad field of intelligent systems</td>
+        <td>Learning from data</td>
+        <td>Neural network-based learning</td>
+    </tr>
+
+    <tr>
+        <td>Scope</td>
+        <td>Largest</td>
+        <td>Medium</td>
+        <td>Smallest</td>
+    </tr>
+
+    <tr>
+        <td>Dependency</td>
+        <td>Rules + Data</td>
+        <td>Data</td>
+        <td>Large Data</td>
+    </tr>
+
+    <tr>
+        <td>Complexity</td>
+        <td>Low to High</td>
+        <td>Medium</td>
+        <td>High</td>
+    </tr>
+
+    <tr>
+        <td>Example</td>
+        <td>Chatbot</td>
+        <td>Spam Filter</td>
+        <td>Face Recognition</td>
+    </tr>
+</table>
+
+
+<div class="diagram">
+
+Artificial Intelligence  
+   └── Machine Learning  
+     └── Deep Learning
+
+</div>
+
+
+<!-- Applications -->
+
+<h2 id="applications">5. Real-World Applications of AI</h2>
+<br>
+
+<div class="ai-real">
+
+    <div class="card">
+        <img src="https://images.pexels.com/photos/4009402/pexels-photo-4009402.jpeg">
+        <p>Recommendation Systems</p>
+    </div>
+
+    <div class="card">
+        <img src="https://images.pexels.com/photos/210019/pexels-photo-210019.jpeg">
+        <p>Self Driving Cars</p>
+    </div>
+
+    <div class="card">
+        <img src="https://images.pexels.com/photos/8438923/pexels-photo-8438923.jpeg">
+        <p>Virtual Assistants</p>
+    </div>
+
+    <div class="card">
+        <img src="https://images.pexels.com/photos/8376239/pexels-photo-8376239.jpeg">
+        <p>Healthcare AI</p>
+    </div>
+
+     <div class="card">
+        <img src="https://images.pexels.com/photos/6801648/pexels-photo-6801648.jpeg"> 
+        <p>Finance</p>
+    </div>
+</div>
+
+<br>
+<table>
+
+<tr>
+<th>Application</th>
+<th>How AI is Used</th>
+</tr>
+
+<tr>
+<td>Recommendation Systems</td>
+<td>Suggest movies or products</td>
+</tr>
+
+<tr>
+<td>Self Driving Cars</td>
+<td>Detect roads and obstacles</td>
+</tr>
+
+<tr>
+<td>Virtual Assistants</td>
+<td>Understand voice commands</td>
+</tr>
+
+<tr>
+<td>Healthcare</td>
+<td>Detect diseases from medical images</td>
+</tr>
+
+<tr>
+<td>Finance</td>
+<td>Fraud detection systems</td>
+</tr>
+
+</table>
+
+</div>  <!--container end-->
+
+
+<!--Module - 2-->
+
+<div class="container">
+<header class="module2-header">
+    <h1>Module 2: Intelligent Agents</h1>
+</header>
+
+
+
+<!-- 1. What is Agent -->
+<div class="section">
+<h2 id="agent">1. What is an Intelligent Agent</h2>
+<ul>
+<li>An intelligent agent is an entity that perceives its environment using sensors.</li>
+<li>It takes actions using actuators to achieve goals.</li>
+<li>It works in a continuous sense → think → act cycle.</li>
+</ul>
+</div>
+
+
+<!-- 2. Agents and Environment -->
+<div class="section">
+<h2 id="env">2. Agents and Environments</h2>
+<ul>
+<li>The environment is everything surrounding the agent.</li>
+<li>The agent interacts with it using inputs and outputs.</li>
+<li>Performance depends on how well it understands the environment.</li>
+</ul>
+
+<div class="diagram">
+Environment → Sensors → Agent → Actuators → Environment
+</div>
+
+<div class="image-card">
+    <img src="https://cdn.educba.com/academy/wp-content/uploads/2019/11/Agents-in-Artificial-Intelligence-2.png" alt="Environment Interaction">
+</div>
+</div>
+
+<!-- 3. Rational Agent -->
+<div class="section">
+<h2 id="rational">3. Rational Agent</h2>
+<ul>
+<li>A rational agent selects actions that maximize performance.</li>
+<li>It uses available data and past experience.</li>
+<li>It makes the best possible decision under given conditions.</li>
+</ul>
+
+</div>
+
+<!-- 4. Environment Types -->
+<div class="section">
+<h2 id="nature">4. Nature of Environments</h2>
+
+<table>
+<tr>
+<th>Type</th>
+<th>Explanation</th>
+<th>Example</th>
+</tr>
+
+<tr>
+<td>Fully Observable</td>
+<td>Complete information is available</td>
+<td>Chess</td>
+</tr>
+
+<tr>
+<td>Partially Observable</td>
+<td>Limited information is available</td>
+<td>Driving</td>
+</tr>
+
+<tr>
+<td>Deterministic</td>
+<td>Output is predictable</td>
+<td>Calculator</td>
+</tr>
+
+<tr>
+<td>Stochastic</td>
+<td>Output is uncertain</td>
+<td>Weather</td>
+</tr>
+
+<tr>
+<td>Static</td>
+<td>Environment does not change</td>
+<td>Crossword</td>
+</tr>
+
+<tr>
+<td>Dynamic</td>
+<td>Environment changes continuously</td>
+<td>Traffic</td>
+</tr>
+
+</table>
+
+
+</div>
+
+<!-- 5. Structure -->
+<div class="section">
+<h2 id="structure">5. Structure of Agents</h2>
+<ul>
+<li>An agent consists of architecture and program.</li>
+<li>Architecture is the physical machine.</li>
+<li>Program controls the behavior of the agent.</li>
+</ul>
+
+<div class="image-card">
+    <img src="https://images.unsplash.com/photo-1518770660439-4636190af475" alt="Agent Structure">
+</div>
+</div>
+
+<!-- 6. Types of Agents -->
+<div class="section">
+<h2 id="type">6. Types of Agents</h2>
+
+<div class="cards">
+
+<div class="cardi">
+<h3>Simple Reflex Agent</h3>
+<p>Works on condition-action rules and does not use memory.</p>
+</div>
+
+<div class="cardi">
+<h3>Model-Based Agent</h3>
+<p>Maintains internal memory and handles partial information.</p>
+</div>
+
+<div class="cardi">
+<h3>Goal-Based Agent</h3>
+<p>Takes actions to achieve specific goals.</p>
+</div>
+
+<div class="cardi">
+<h3>Utility-Based Agent</h3>
+<p>Selects actions based on best outcomes and utility.</p>
+</div>  <!--close cards-->
+</div>  <!--close section-->
+</div>  <!--container-->
+<br><br>
+<!--module - 3-->
+
+<!-- ================= MODULE 3 ================= -->
+
+<header class="module2-header">
+    <h1>Module 3: Problem Solving & Search</h1>
+</header>
+
+<div class="container">
+
+
+<!-- 1. Problem Solving -->
+<div class="section">
+<h2 id="solving">1. Problem Solving in AI</h2>
+
+<ul>
+<li>Problem solving is the process of finding a sequence of actions to achieve a goal.</li>
+<li>AI solves problems using search techniques.</li>
+<li>The solution is represented as a path from initial state to goal state.</li>
+</ul>
+
+<div class="diagram">
+Initial State → Actions → Goal State
+</div>
+</div>
+
+<!-- 2. Problem Formulation -->
+<div class="section">
+<h2 id="formulation">2. Problem Formulation</h2>
+
+<ul>
+<li>Initial State – starting point</li>
+<li>Actions – possible moves</li>
+<li>Transition Model – result of actions</li>
+<li>Goal Test – checks if goal is reached</li>
+<li>Path Cost – cost of solution</li>
+</ul>
+</div>
+
+<!-- 3. State Space -->
+<div class="section">
+<h2 id="state">3. State Space Representation</h2>
+
+<ul>
+<li>State space is a collection of all possible states.</li>
+<li>Represented as a graph or tree.</li>
+<li>Nodes = states, Edges = actions.</li>
+</ul>
+
+<div class="diagram">
+State1 → State2 → State3 → Goal
+</div>
+</div>
+
+<!-- 4. Types of Search -->
+<div class="section">
+<h2 id="search">4. Types of Search Strategies</h2>
+
+<div class="cards">
+
+<div class="cardi">
+<h3>Uninformed Search</h3>
+
+<ul>
+<li>No prior knowledge about the solution.</li>
+<li>Explores nodes systematically.</li>
+<li>May take longer to find the goal.</li>
+<li>Examples: BFS, DFS, Uniform Cost Search.</li>
+</ul>
+
+</div>
+
+<div class="cardi">
+<h3>Informed Search</h3>
+
+<ul>
+<li>Uses heuristic information to guide the search.</li>
+<li>Search is directed toward promising paths.</li>
+<li>Usually faster and more efficient.</li>
+<li>Example: A* Algorithm.</li>
+</ul>
+
+</div>
+
+</div>
+</div>
+
+<!-- 5. BFS vs DFS -->
+<div class="section">
+<h2 id="bd">5. BFS and DFS</h2>
+
+<table border="1" cellpadding="10" cellspacing="0">
+
+<tr>
+<th>Algorithm</th>
+<th>Working</th>
+<th>Time Complexity</th>
+<th>Space Complexity</th>
+<th>Advantage</th>
+<th>Disadvantage</th>
+<th>Example</th>
+</tr>
+
+<tr>
+<td><b>BFS (Breadth First Search)</b></td>
+<td>Explores nodes level by level starting from the root node. Uses a queue.</td>
+<td>O(V + E)</td>
+<td>O(V)</td>
+<td>Finds the shortest path in unweighted graphs.</td>
+<td>Uses more memory.</td>
+<td>Shortest path in social networks</td>
+</tr>
+
+<tr>
+<td><b>DFS (Depth First Search)</b></td>
+<td>Explores as deep as possible along one branch before backtracking. Uses stack or recursion.</td>
+<td>O(V + E)</td>
+<td>O(V)</td>
+<td>Uses less memory.</td>
+<td>May not find shortest path.</td>
+<td>Maze solving, puzzle solving</td>
+</tr>
+</table>
+<br>
+<h3>Example Graph</h3>
+
+<pre>
+        A
+      /   \
+     B     C
+    / \   / \
+   D   E F   G
+</pre>
+
+<p><b>BFS Traversal:</b> A → B → C → D → E → F → G</p>
+
+<p><b>DFS Traversal:</b> A → B → D → E → C → F → G</p>
+
+</div>
+
+<!-- 6. Heuristic Search -->
+<div class="section">
+<h2 id="hs">6. Heuristic Search</h2>
+
+<section class="heuristic">
+
+<h2>Defination: </h2>
+
+<p>
+Heuristic search is a search technique used in Artificial Intelligence that uses 
+additional knowledge to guide the search process toward the goal more efficiently. 
+Instead of exploring all possible paths, heuristic search evaluates which paths 
+are more promising and explores those first.
+</p>
+
+<h3>Heuristic Function</h3>
+
+<p>
+A heuristic function is a rule or formula that estimates the cost or distance 
+from the current state to the goal state. It helps the algorithm decide 
+which path is most likely to reach the goal quickly.
+</p>
+
+<p><b>A* evaluation function:</b> f(n) = g(n) + h(n)</p>
+
+<ul>
+<li><b>g(n)</b> = cost from start node to current node</li>
+<li><b>h(n)</b> = estimated cost from current node to goal</li>
+<li><b>f(n)</b> = total estimated cost</li>
+</ul>
+
+
+<h3>Why Heuristic Search is Important</h3>
+
+<ul>
+<li>Reduces the number of nodes explored.</li>
+<li>Improves search efficiency.</li>
+<li>Helps reach the goal faster than uninformed search.</li>
+<li>Used in complex problem solving.</li>
+</ul>
+
+<h3>Examples of Heuristic Search Algorithms</h3>
+
+<table border="1" cellpadding="10">
+<tr>
+<th>Algorithm</th>
+<th>Idea</th>
+<th>Time Complexity</th>
+<th>Space Complexity</th>
+</tr>
+
+<tr>
+<td>Greedy Best First Search</td>
+<td>Selects node with smallest heuristic value h(n)</td>
+<td>O(b^m)</td>
+<td>O(b^m)</td>
+</tr>
+
+<tr>
+<td>A* Search</td>
+<td>Uses f(n) = g(n) + h(n)</td>
+<td>O(b^d)</td>
+<td>O(b^d)</td>
+</tr>
+
+<tr>
+<td>Hill Climbing</td>
+<td>Moves toward the best neighbor state</td>
+<td>O(b^d)</td>
+<td>O(b)</td>
+</tr>
+
+</table>
+
+
+<h3>Simple Example</h3>
+
+<p>
+Consider a robot trying to reach a destination on a map. Instead of checking 
+every possible path, the robot estimates which path is closer to the goal 
+using distance information. The path that appears closest to the goal 
+is explored first.
+</p>
+
+<pre>
+        A
+      /   \
+     B     C
+    / \     \
+   D   E     F
+        \   /
+         G (Goal)
+</pre>
+
+<p>
+The heuristic function estimates which node is closest to the goal. 
+Instead of exploring all nodes, the algorithm selects the path that 
+appears to move closer to node G.
+</p>
+
+</section>
+</div>
+
+</div>     <!--container-->
+
+<!--module 4-->
+
+<header class="module2-header">
+    <h1>Module 4: AI Ethics and Summary</h1>
+</header>
+
+<section class="section" id="ethic">
+
+<h2> 1. Ethics of Artificial Intelligence</h2>
+
+<div class="highlight-box">
+As Artificial Intelligence becomes more powerful, it is important to ensure that AI systems are developed and used responsibly. 
+Ethical AI focuses on fairness, transparency, accountability, and protecting human rights.
+</div>
+<br><br>
+<div class="cards">
+
+<div class="cardi">
+<h3>⚖️ Fairness</h3>
+<p>AI systems should avoid bias and treat all individuals and groups fairly.</p>
+</div>
+
+<div class="cardi">
+<h3>🔍 Transparency</h3>
+<p>AI decisions should be understandable so people know how conclusions are reached.</p>
+</div>
+
+<div class="cardi">
+<h3>🔒 Privacy</h3>
+<p>AI systems must protect personal data and respect user privacy.</p>
+</div>
+
+<div class="cardi">
+<h3>🛡 Accountability</h3>
+<p>Developers and organizations should be responsible for how AI systems behave.</p>
+</div>
+
+<div class="cardi">
+<h3>🌍 Social Impact</h3>
+<p>AI should benefit society and avoid harm such as misuse or job displacement.</p>
+</div>
+
+</div>
+
+</section>
+
+<section class="section">
+
+<h2 id="video">2. AI Concept Summary</h2>
+
+<p>This video provides a brief summary of the key concepts discussed in this section on Artificial Intelligence. It highlights the main ideas and applications of AI to reinforce your understanding of the topic.</p>
+
+<div class="video-container">
+  <iframe 
+  src="https://video.pictory.ai/embed/20260402131420687134988dbf033426182687ef30bd192a3/202604021343038755GZP7R6d5PviqZT"
+  title="Artificialintelligen.mp4"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+  allowfullscreen>
+  </iframe>
+</div>
+
+</section>
+
+<header class="module2-header">
+    <h1>Module 5: AI Application </h1>
+</header>
+
+<section class="section" id="app">
+
+
+<!--project-->
+
+<div class="project-box">
+<h2>Final Project: AI Applications</h2>
+
+<p>
+As part of this project, several Artificial Intelligence applications were developed to demonstrate how AI can be used in real-world scenarios. These tools showcase practical implementations of AI concepts such as problem solving, recommendation systems, voice interaction, and intelligent assistants.
+</p>
+<ul>
+<li><h3>AI Chatbots</h3></li>
+
+<section class="ai-tools">
+
+
+<p>
+This platform includes interactive AI assistants that help students learn
+through conversation and problem solving.
+</p>
+
+<div class="tool">
+<h3>Algebra Buddy</h3>
+<p>Algebra Buddy is an AI-based mathematics assistant that helps students solve algebra problems step by step and understand mathematical concepts more effectively.</p>
+<a href="https://huggingface.co/spaces/NizamuddinMallick/algebra-buddy" target="_blank">Try Algebra Buddy</a>
+</div>
+
+<div class="tool">
+<h3>CivicLens AI</h3>
+<p>CivicLens AI is an intelligent assistant designed to help users explore civic topics, public policies, and governance-related information in a simple and interactive way.</p>
+<a href="https://huggingface.co/spaces/NizamuddinMallick/civicLens" target="_blank">Open CivicLens AI</a>
+</div>
+
+</section>
+
+<li>Image Classification System</li>
+<li>Recommendation System</li>
+<li>Simple Voice Assistant</li>
+</ul>
+</div>
+
+</section>
+
+
+ </div> <!--content-->
+</div>     <!--main container -->
+</div>
+
+<footer class="footer">
+<button onclick="window.location.href='products.html'">Back to Product</button>
+<p>AI Learning Platform © 2026 </p>
+</footer>
+
+<script>
+function toggleModule(id) {
+    let module = document.getElementById(id);
+
+    if (module.style.display === "block") {
+        module.style.display = "none";
+    } else {
+        module.style.display = "block";
+    }
+}
+</script>
+
+</body>
+</html> 
+
+
